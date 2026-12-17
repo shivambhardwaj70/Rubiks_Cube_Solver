@@ -94,42 +94,26 @@ process and corresponding cube reconstruction.
 
 # Project Architecture
 
-```text
-                    +----------------------------------+
-                    |      GenericRubiksCube           |
-                    |      (Abstract Interface)        |
-                    +----------------+-----------------+
-                                     │
-          ┌──────────────────────────┼──────────────────────────┐
-          │                          │                          │
-          ▼                          ▼                          ▼
-+--------------------+     +--------------------+     +--------------------+
-| RubiksCube3DArray  |     | RubiksCube1DArray  |     | RubiksCubeBitboard |
-+--------------------+     +--------------------+     +--------------------+
-          │                          │                          │
-          └───────────────┬──────────┴───────────────┬──────────┘
-                          │                          │
-                          ▼                          ▼
-              +-----------------------+   +------------------------+
-              | Search Algorithms     |   | Pattern Database       |
-              +-----------------------+   +------------------------+
-              | DFS                   |   | Nibble Array           |
-              | BFS                   |   | Pattern Database       |
-              | IDDFS                 |   | Corner Pattern DB      |
-              | Korf's IDA*           |   | Corner DB Generator    |
-              +-----------+-----------+   | Permutation Indexer    |
-                          |               +-----------+------------+
-                          │                           │
-                          └──────────────┬────────────┘
-                                         │
-                                         ▼
-                              +-----------------------+
-                              | OpenCV Cube Scanner   |
-                              +-----------------------+
-                              | Webcam Capture        |
-                              | HSV Color Detection   |
-                              | Cube Reconstruction   |
-                              +-----------------------+
+```mermaid
+               
+flowchart TD
+    A["GenericRubiksCube<br/>(Abstract Interface)"]
+
+    A --> B["RubiksCube3DArray"]
+    A --> C["RubiksCube1DArray"]
+    A --> D["RubiksCubeBitboard"]
+
+    B --> E["<b>Search Algorithms</b><br/>DFS<br/>BFS<br/>IDDFS<br/>Korf's IDA*"]
+    C --> E
+    D --> E
+
+    B --> F["<b>Pattern Database</b><br/>Nibble Array<br/>Corner Pattern DB<br/>Corner DB Generator<br/>Permutation Indexer"]
+    C --> F
+    D --> F
+
+    E --> G["<b>OpenCV Cube Scanner</b><br/>Webcam Capture<br/>HSV Color Detection<br/>Cube Reconstruction"]
+    F --> G
+
 ```
 
 ---
